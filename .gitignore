@@ -63,3 +63,6 @@ fastlane/test_output
 
 #macOS
 .DS_Store
+
+# Per-machine build overrides (see Config/Local.xcconfig.example)
+Config/Local.xcconfig

@@ -1,0 +1,6 @@
+// Copy this file to Config/Local.xcconfig (gitignored) to override the API
+// URL on this machine only, e.g. to run the app on a real iPhone against
+// cfb-ats-api on your Mac. Keep the $() between the slashes: "//" starts a
+// comment in .xcconfig files.
+
+API_BASE_URL = http:/$()/192.168.1.50:8000/v1

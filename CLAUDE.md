@@ -4,7 +4,7 @@ SwiftUI iOS app for tracking upcoming games of your most-hated college football 
 
 ## Running
 
-Open `HateWatch.xcodeproj` in Xcode and run on simulator or device. The app expects `cfb-ats-api` running locally at `http://localhost:8000`.
+Open `HateWatch.xcodeproj` in Xcode and run on simulator or device. By default the app expects `cfb-ats-api` running locally at `http://localhost:8000` (Simulator only). For a real device, copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` (gitignored), set your Mac's LAN address, and start the API with `uvicorn main:app --host 0.0.0.0`.
 
 ## Architecture
 
@@ -19,7 +19,7 @@ Open `HateWatch.xcodeproj` in Xcode and run on simulator or device. The app expe
 
 - Teams list is loaded from a bundled JSON file (`fbs_teams.json` in Resources), not fetched from the API
 - `DashboardView.formatDate()` formats the ISO date string from the API
-- The API base URL is hardcoded in `APIService.swift` as `http://localhost:8000/v1` — no production URL yet
+- The API base URL comes from the `API_BASE_URL` build setting (`Config/HateWatch.xcconfig`, default `http://localhost:8000/v1`), exposed as `APIBaseURL` in `Config/HateWatch-Info.plist` and read by `APIService.swift`; an optional gitignored `Config/Local.xcconfig` overrides it. No production URL yet. In `.xcconfig` files `//` starts a comment, so write URLs as `http:/$()/host`
 - Selected team IDs are stored as `Set<Int>` in `TeamListVM`; persistence mechanism not yet implemented (resets on app restart)
 
 ## Next steps (from README)

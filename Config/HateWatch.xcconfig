@@ -1,0 +1,11 @@
+// Build settings for the HateWatch app target.
+//
+// API_BASE_URL is written into Info.plist (key APIBaseURL) and read by
+// APIService at launch. In .xcconfig files "//" starts a comment, so the
+// URL is split with an empty $() to keep the scheme's slashes.
+
+API_BASE_URL = http:/$()/localhost:8000/v1
+
+// Optional, gitignored per-machine override. Copy Local.xcconfig.example to
+// Local.xcconfig and set your Mac's LAN address to run on a real device.
+#include? "Local.xcconfig"
