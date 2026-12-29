@@ -2,6 +2,16 @@
 
 > SwiftUI app to allow users to experience the joy of watching their most hated teams lose.
 
+## Running
+1. Start [`cfb-ats-api`](https://github.com/lukes415/cfb-ats-api) on your Mac (`uvicorn main:app --reload`).
+2. Open `HateWatch.xcodeproj` in Xcode and run on the Simulator.
+
+The app reads the API address from the `API_BASE_URL` build setting in `Config/HateWatch.xcconfig`, which defaults to `http://localhost:8000/v1`. That only works in the Simulator. To run on a real iPhone:
+1. Copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` (it's gitignored) and set your Mac's LAN address.
+2. Start the API with `uvicorn main:app --host 0.0.0.0` so the phone can reach it.
+
+In `.xcconfig` files `//` starts a comment, so URLs are written as `http:/$()/host`, as the example file does.
+
 ## Completed
 - [x] Team list selector with team logos
 - [x] Game cards showing game details such as home team, away team, and start time
@@ -14,7 +24,7 @@
 - [ ] Iterate on existing screens
 
 ## Goals
-- [ ] Create simple design previews and add them to the README
+- [x] Create simple design previews and add them to the README
 - [x] Allow users to select the teams they want to hate watch
 - [x] Fetch predictions from `cfb-ats-api` to let users know whether the model thinks the team will cover
 - [ ] Display list of weekly games for all hated teams with spreads, predictions, and probabilities.
