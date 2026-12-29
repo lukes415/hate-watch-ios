@@ -7,7 +7,13 @@ final class TeamListVM: ObservableObject {
     @Published var search = ""
     @Published var selectedTeams: Set<Int> = []
 
-    init() { load() }
+    // Saved as CFBD team IDs, which stay the same across seasons.
+    private static let selectedTeamsKey = "selectedTeamIds"
+
+    init() {
+        load()
+        restoreSelection()
+    }
 
     private func load() {
         guard let url = Bundle.main.url(forResource: "fbs_teams", withExtension: "json"),
@@ -16,6 +22,21 @@ final class TeamListVM: ObservableObject {
             print("teams.json not found/decoding failed"); return
         }
         teams = list
+    }
+
+    // Drops saved IDs that are no longer in fbs_teams.json (e.g. a team that
+    // left FBS), so the selection never counts a team the list can't show.
+    // If the team list failed to load, the saved IDs are left untouched.
+    private func restoreSelection() {
+        guard !teams.isEmpty else { return }
+        let saved = Set(UserDefaults.standard.array(forKey: Self.selectedTeamsKey) as? [Int] ?? [])
+        let known = Set(teams.map(\.id))
+        selectedTeams = saved.intersection(known)
+        if selectedTeams != saved { saveSelection() }
+    }
+
+    private func saveSelection() {
+        UserDefaults.standard.set(selectedTeams.sorted(), forKey: Self.selectedTeamsKey)
     }
 
     var filtered: [Team] {
@@ -30,6 +51,7 @@ final class TeamListVM: ObservableObject {
         } else {
             selectedTeams.insert(team.id)
         }
+        saveSelection()
     }
 }
 

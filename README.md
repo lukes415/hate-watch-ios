@@ -19,6 +19,7 @@ In `.xcconfig` files `//` starts a comment, so URLs are written as `http:/$()/ho
 - [x] Connection to cfb-ats-api to pull and display the next game for selected teams
 - [x] Fetch predictions from `cfb-ats-api` and show pick + confidence on game cards
 - [x] Drill-in game detail view with prediction, key factor chips, venue, weather, and spread
+- [x] Selected teams are remembered across app launches
 
 ## Next Steps
 - [ ] Iterate on existing screens

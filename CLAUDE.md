@@ -20,12 +20,11 @@ Open `HateWatch.xcodeproj` in Xcode and run on simulator or device. By default t
 - Teams list is loaded from a bundled JSON file (`fbs_teams.json` in Resources), not fetched from the API
 - `NextGame.formattedDate` (in `Models/Game.swift`) formats the API's UTC ISO 8601 date as Eastern time, e.g. "Sat, Sep 5 · 4:00 PM ET"
 - The API base URL comes from the `API_BASE_URL` build setting (`Config/HateWatch.xcconfig`, default `http://localhost:8000/v1`), exposed as `APIBaseURL` in `Config/HateWatch-Info.plist` and read by `APIService.swift`; an optional gitignored `Config/Local.xcconfig` overrides it. No production URL yet. In `.xcconfig` files `//` starts a comment, so write URLs as `http:/$()/host`
-- Selected team IDs are stored as `Set<Int>` in `TeamListVM`; persistence mechanism not yet implemented (resets on app restart)
+- Selected team IDs are a `Set<Int>` in `TeamListVM`, saved to `UserDefaults` (key `selectedTeamIds`) on every toggle and restored on launch; saved IDs no longer in `fbs_teams.json` are dropped
 
 ## Next steps (from README)
 
 - Display list of weekly games for all hated teams with spreads, predictions, and probabilities
-- Persist selected teams across app launches (UserDefaults)
 
 ## Related projects
 
